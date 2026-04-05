@@ -4,7 +4,7 @@ export class ClassModel {
   name: string;
   attributes: AttributeModel[] = [];
   methods: MethodModel[] = [];
-  inherits?: string;
+  inherits?: string[];
 
   constructor(name: string) {
     this.name = name;

@@ -38,10 +38,18 @@ export class MermaidGenerator implements IUMLGenerator {
         diagram += `}\n`;
 
         if (cls.inherits) {
-          diagram += `${cls.inherits}--|> ${cls.name}\n`;
+          // diagram += `${cls.inherits}--|> ${cls.name}\n`;
         //   diagram += `${cls.name} --|> ${cls.inherits}\n`;
+        if (cls.inherits) {
+          cls.inherits.forEach(parent => {
+             diagram += `${parent} <|-- ${cls.name}\n`;
+           });
+        }
         }
       });
+      if (diagram.trim() === "classDiagram") {
+        diagram += "\nclass Empty {}";
+      }
 
       return diagram;
     }

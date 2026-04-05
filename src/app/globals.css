@@ -7,6 +7,10 @@
 @tailwind components;
 @tailwind utilities;
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: var(--font-sans);
