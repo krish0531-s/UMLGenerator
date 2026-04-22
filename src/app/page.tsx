@@ -208,6 +208,12 @@ public:
               >
                 Use Case
               </button>
+              <button
+                onClick={() => setMode("sequence")}
+                className={`px-2 py-1 rounded ${mode === "sequence" ? "bg-blue-600" : "bg-gray-700"}`}
+              >
+                Sequence
+              </button>
             </div>
           </div>
           

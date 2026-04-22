@@ -3,6 +3,7 @@ import { TreeSitterParser } from "@/backend/parsers/TreeSitterParser";
 import { MermaidGenerator } from "@/backend/generators/MermaidGenerator";
 import { UMLService } from "@/backend/services/UMLService";
 import { UseCaseGenerator } from "@/backend/generators/UseCaseGenerator";
+import { SequenceGenerator } from "@/backend/generators/SequenceGenerator";
 console.log("API HIT");
 export async function POST(req: NextRequest) {
   const { code, mode } = await req.json();
@@ -18,7 +19,11 @@ export async function POST(req: NextRequest) {
   if (mode === "usecase") {
     const gen = new UseCaseGenerator();
     diagram = gen.generate(code);
-  } else {
+  } else if  (mode == "sequence"){
+    const gen = new SequenceGenerator();
+    diagram = gen.generate(code);
+  }
+  else {
     const parser = new TreeSitterParser();
     const generator = new MermaidGenerator();
     const service = new UMLService(parser, generator);
