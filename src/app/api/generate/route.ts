@@ -5,7 +5,9 @@ import { UMLService } from "@/backend/services/UMLService";
 import { UseCaseGenerator } from "@/backend/generators/UseCaseGenerator";
 import { SequenceGenerator } from "@/backend/generators/SequenceGenerator";
 console.log("API HIT");
+
 export async function POST(req: NextRequest) {
+  try{
   const { code, mode } = await req.json();
 
   const parser = new TreeSitterParser();
@@ -32,4 +34,10 @@ export async function POST(req: NextRequest) {
   }
   console.log(diagram);
   return NextResponse.json({ diagram });
+  }
+  catch(err){
+    console.error("API ERROR:", err);
+    return Response.json({ diagram: "classDiagram\nclass Error {}" });
+  }
+
 }
